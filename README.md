@@ -41,7 +41,8 @@ docs/               # Architecture and wiki documentation
 - [x] Step 6: master orchestrator, live dashboard, integration tests, and v1.0.0 release
 - [x] Step 7: hardware watchdog and SQLite crash recovery
 - [x] Step 8: FastAPI, WebSocket control dashboard, and v2.0.0 release
-- [ ] Step 9: vision quality guards and predictive maintenance fleet
+- [x] Step 9: vision quality guards and predictive maintenance fleet
+- [x] Step 10: interactive 2D digital twin and v3.0.0 autonomous fleet release
 
 ## Live Demo and Recovery
 
@@ -89,6 +90,7 @@ python -m omniwash.demo --scenario silk-oil
 - [Hardware Watchdog & Persistence](docs/07-hardware-watchdog-persistence.md)
 - [Web Dashboard & API](docs/08-web-dashboard-and-api.md)
 - [Vision Guards & Predictive Maintenance](docs/09-vision-socks-maintenance.md)
+- [Live 2D Digital Twin](docs/10-live-2d-digital-twin.md)
 
 ## Web Dashboard
 
