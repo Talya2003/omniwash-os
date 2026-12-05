@@ -41,6 +41,7 @@ docs/               # Architecture and wiki documentation
 - [x] Step 6: master orchestrator, live dashboard, integration tests, and v1.0.0 release
 - [x] Step 7: hardware watchdog and SQLite crash recovery
 - [x] Step 8: FastAPI, WebSocket control dashboard, and v2.0.0 release
+- [ ] Step 9: vision quality guards and predictive maintenance fleet
 
 ## Live Demo and Recovery
 
@@ -49,6 +50,7 @@ python -m omniwash.demo --scenario silk-oil
 python -m omniwash.demo --scenario heavy-denim
 python -m omniwash.demo --scenario emergency-stop
 python -m omniwash.demo --scenario silk-oil --resume
+python -m omniwash.demo --scenario lost-sock-keys
 ```
 
 The `--resume` mode uses SQLite recovery metadata to report the latest interrupted cycle before restarting the selected scenario.
@@ -86,6 +88,7 @@ python -m omniwash.demo --scenario silk-oil
 - [Master Orchestrator](docs/06-master-orchestrator.md)
 - [Hardware Watchdog & Persistence](docs/07-hardware-watchdog-persistence.md)
 - [Web Dashboard & API](docs/08-web-dashboard-and-api.md)
+- [Vision Guards & Predictive Maintenance](docs/09-vision-socks-maintenance.md)
 
 ## Web Dashboard
 
