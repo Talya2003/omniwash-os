@@ -8,18 +8,14 @@
 | [#2](https://github.com/Talya2003/omniwash-os/issues/2) | HAL & Virtual Device Simulators | Closed |
 | [#3](https://github.com/Talya2003/omniwash-os/issues/3) | Optical/RFID Sorting & Pre-Treatment | Closed |
 | [#4](https://github.com/Talya2003/omniwash-os/issues/4) | Adaptive Wash/Rinse & PID Heat-Pump Dryer | Closed |
-| [#5](https://github.com/Talya2003/omniwash-os/issues/5) | Steam Ironing & Origami Folding Kinematics | Open until merged |
-| #6 | Master Orchestrator, CLI & Final Tests | Backlog |
+| [#5](https://github.com/Talya2003/omniwash-os/issues/5) | Steam Ironing & Origami Folding Kinematics | Closed |
+| [#6](https://github.com/Talya2003/omniwash-os/issues/6) | Master Orchestrator & v1.0.0 Release | In final review |
 
 ## Kanban
 
 | Backlog | In Progress | Review | Done |
 |---|---|---|---|
-| Step 6: orchestrator, CLI, integration tests | — | — | [#5 Step 5: ironing and folding](https://github.com/Talya2003/omniwash-os/issues/5) |
-| — | — | — | [#4 Step 4: wash/rinse and PID drying](https://github.com/Talya2003/omniwash-os/issues/4) |
-| — | — | — | [#3 Step 3: sorting and pre-treatment](https://github.com/Talya2003/omniwash-os/issues/3) |
-| — | — | — | [#2 Step 2: HAL and virtual devices](https://github.com/Talya2003/omniwash-os/issues/2) |
-| — | — | — | [#1 Step 1: repository foundation](https://github.com/Talya2003/omniwash-os/issues/1) |
+| — | — | [#6 Orchestrator and release](https://github.com/Talya2003/omniwash-os/issues/6) | Steps 1–5 |
 
 ## Work Items
 
@@ -29,12 +25,12 @@
 | OW-2 | #2 | HAL contracts and virtual devices | Done |
 | OW-3 | #3 | Garment sorter and stain pre-treatment | Done |
 | OW-4 | #4 | Adaptive washing/rinse and precision dryer | Done |
-| OW-5 | #5 | Steam ironing and robotic folding | In Review |
-| OW-6 | #6 | Orchestrator, CLI dashboard, tests, docs | Backlog |
+| OW-5 | #5 | Steam ironing and robotic folding | Done |
+| OW-6 | #6 | Master orchestrator, dashboard, tests, release | In final review |
 
 ## Issue Workflow
 
 1. Open the issue at feature-branch start.
 2. Reference it in commits with `Refs #<number>` where useful.
 3. Merge `main` with `Closes #<number>` for automatic closure.
-4. Push `main` after the no-fast-forward merge.
+4. Push `main`, create the v1.0.0 tag, and publish the GitHub release.

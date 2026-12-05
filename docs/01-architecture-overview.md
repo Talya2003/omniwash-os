@@ -48,26 +48,22 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Idle
-    Idle --> Sorting
-    Sorting --> PreTreating
-    PreTreating --> Washing
-    Washing --> Rinsing
-    Rinsing --> Drying
-    Drying --> Ironing
-    Ironing --> Folding
-    Folding --> Complete
-    Complete --> Idle
+    [*] --> IDLE
+    IDLE --> SORTING
+    SORTING --> PRE_TREATMENT
+    PRE_TREATMENT --> WASHING
+    WASHING --> DRYING
+    DRYING --> IRONING_FOLDING
+    IRONING_FOLDING --> COMPLETED
 
-    Sorting --> Fault: Safety or hardware fault
-    PreTreating --> Fault
-    Washing --> Fault
-    Rinsing --> Fault
-    Drying --> Fault
-    Ironing --> Fault
-    Folding --> Fault
-    Fault --> Idle: Reset and interlocks clear
+    SORTING --> EMERGENCY_STOP: Fault or emergency
+    PRE_TREATMENT --> EMERGENCY_STOP: Fault or emergency
+    WASHING --> EMERGENCY_STOP: Fault or emergency
+    DRYING --> EMERGENCY_STOP: Fault or emergency
+    IRONING_FOLDING --> EMERGENCY_STOP: Fault or emergency
 ```
+
+The master orchestrator owns every normal transition and overrides actuator activity during `EMERGENCY_STOP`. Faults are converted to the safe-stop path and all drum, steam, and arm devices return to safe states.
 
 ## Strict Typing Strategy
 
