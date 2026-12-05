@@ -13,6 +13,13 @@ from .models import (
 )
 from .prewash import PreWashPlanner
 from .sorter import GarmentSorter
+from .vision_guard import (
+    ForeignObjectAlert,
+    ObjectType,
+    ReconciliationResult,
+    VisionGuard,
+    VisionObject,
+)
 
 __all__ = [
     "ColorFamily",
@@ -20,13 +27,18 @@ __all__ = [
     "FinishingPlanner",
     "FoldType",
     "FoldingPlan",
+    "ForeignObjectAlert",
     "GarmentInput",
     "GarmentSorter",
     "IroningPlan",
     "JetTarget",
+    "ObjectType",
     "PreWashPlanner",
+    "ReconciliationResult",
     "SortLane",
     "SortResult",
     "StainPlan",
     "StainType",
+    "VisionGuard",
+    "VisionObject",
 ]

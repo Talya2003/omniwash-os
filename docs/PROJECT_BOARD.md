@@ -11,13 +11,14 @@
 | [#5](https://github.com/Talya2003/omniwash-os/issues/5) | Steam Ironing & Origami Folding Kinematics | Closed |
 | [#6](https://github.com/Talya2003/omniwash-os/issues/6) | Master Orchestrator & v1.0.0 Release | Closed |
 | [#7](https://github.com/Talya2003/omniwash-os/issues/7) | Hardware Config, Watchdog & SQLite Recovery | Closed |
-| [#8](https://github.com/Talya2003/omniwash-os/issues/8) | FastAPI, WebSocket Dashboard & v2.0.0 Release | In final review |
+| [#8](https://github.com/Talya2003/omniwash-os/issues/8) | FastAPI, WebSocket Dashboard & v2.0.0 Release | Closed |
+| [#9](https://github.com/Talya2003/omniwash-os/issues/9) | Lost-Sock AI, Foreign Objects & Predictive Fleet Maintenance | In final review |
 
 ## Kanban
 
 | Backlog | In Progress | Review | Done |
 |---|---|---|---|
-| — | — | [#8 Web Dashboard and release](https://github.com/Talya2003/omniwash-os/issues/8) | Steps 1–7 |
+| — | — | [#9 Vision guards and predictive maintenance](https://github.com/Talya2003/omniwash-os/issues/9) | Steps 1–8 |
 
 ## Work Items
 
@@ -30,7 +31,8 @@
 | OW-5 | #5 | Steam ironing and robotic folding | Done |
 | OW-6 | #6 | Master orchestrator, dashboard, tests, release | Done |
 | OW-7 | #7 | Hardware configuration, watchdog, and SQLite recovery | Done |
-| OW-8 | #8 | FastAPI, WebSocket dashboard, and v2.0.0 release | In final review |
+| OW-8 | #8 | FastAPI, WebSocket dashboard, and v2.0.0 release | Closed |
+| OW-9 | #9 | Lost-Sock AI, Foreign Objects & Predictive Fleet Maintenance | In final review |
 
 ## Issue Workflow
 
