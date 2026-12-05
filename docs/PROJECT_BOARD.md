@@ -9,7 +9,7 @@
 | Step 6: orchestrator, CLI, integration tests | — | — | — |
 | Step 5: ironing and folding kinematics | — | — | — |
 | Step 4: adaptive washing and PID drying | — | — | — |
-| Step 3: sorting and stain pre-treatment | — | — | — |
+| — | — | — | Step 3: sorting and stain pre-treatment (`9a74ca2`) |
 | — | — | — | Step 2: HAL and virtual devices (`7bb468b`) |
 | — | — | — | Step 1: repository foundation (`3e6d4b8`) |
 
@@ -19,7 +19,7 @@
 |---|---:|---|---|---|
 | OW-1 | 1 | Repository, structure, build configuration, architecture | Done | `3e6d4b8` |
 | OW-2 | 2 | HAL contracts and virtual devices | Done | `7bb468b` |
-| OW-3 | 3 | Garment sorter and stain pre-treatment | In Progress | `feat/sorting-and-prewash` |
+| OW-3 | 3 | Garment sorter and stain pre-treatment | Done | `9a74ca2` |
 | OW-4 | 4 | Adaptive washing/rinse and precision dryer | Backlog | — |
 | OW-5 | 5 | Steam ironing and robotic folding | Backlog | — |
 | OW-6 | 6 | Orchestrator, CLI dashboard, tests, docs | Backlog | — |
