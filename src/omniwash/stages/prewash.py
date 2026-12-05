@@ -18,9 +18,7 @@ class PreWashPlanner:
             StainType.GRASS: (7.0, 16.0, 4.0, 30.0),
             StainType.GENERAL: (5.0, 10.0, 3.0, 30.0),
         }
-        detergent_per_kg, agent_per_kg, water_per_kg, temperature = multipliers[
-            garment.stain
-        ]
+        detergent_per_kg, agent_per_kg, water_per_kg, temperature = multipliers[garment.stain]
 
         delicate_factor = 0.75 if garment.delicate_probability >= 0.65 else 1.0
         weight_factor = max(1.0, garment.weight_kg)
