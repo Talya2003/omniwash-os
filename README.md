@@ -21,22 +21,37 @@ OmniWash OS is a modular, hardware-abstracted automation platform for an all-in-
 ## Project Structure
 
 ```text
-src/omniwash/       # Production package
-  hal/              # Hardware abstractions and virtual devices (later step)
-  stages/           # Sorting and process engines (later steps)
-  core/             # State machine and telemetry (later step)
+src/omniwash/
+  hal/              # Typed sensor/actuator protocols and virtual devices
+  stages/           # Sorting and process engines (next steps)
+  core/             # State machine and telemetry (next steps)
 tests/              # Unit and integration tests
 docs/               # Architecture and wiki documentation
 ```
 
 ## Development Roadmap
 
-- [ ] Step 1: repository, project skeleton, architecture, and build configuration
-- [ ] Step 2: HAL sensors, actuators, and virtual simulation devices
+- [x] Step 1: repository, project skeleton, architecture, and build configuration
+- [x] Step 2: HAL sensors, actuators, and virtual simulation devices
 - [ ] Step 3: garment sorting and smart stain pre-treatment
 - [ ] Step 4: adaptive wash/rinse and PID precision dryer
 - [ ] Step 5: steam ironing and folding kinematics
 - [ ] Step 6: master state machine, live CLI dashboard, tests, and final docs
+
+## HAL Simulation
+
+The first executable boundary is the HAL. It includes typed virtual sensors for weight, turbidity, humidity, and optical inspection, plus virtual drum, steam valve, and folding-arm actuators. Device methods are asynchronous and constrained to safe ranges.
+
+```python
+from omniwash.hal import VirtualDrumMotor, VirtualWeightSensor
+
+weight = VirtualWeightSensor(kilograms=4.25)
+drum = VirtualDrumMotor()
+
+reading = await weight.read()
+await drum.set_target(1200.0)
+status = await drum.read_status()
+```
 
 ## Getting Started
 
@@ -52,3 +67,4 @@ pytest
 ## Documentation
 
 - [Architecture Overview](docs/01-architecture-overview.md)
+- [HAL & Hardware Specification](docs/02-hal-hardware-spec.md)
