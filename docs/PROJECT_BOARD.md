@@ -9,7 +9,8 @@
 | [#3](https://github.com/Talya2003/omniwash-os/issues/3) | Optical/RFID Sorting & Pre-Treatment | Closed |
 | [#4](https://github.com/Talya2003/omniwash-os/issues/4) | Adaptive Wash/Rinse & PID Heat-Pump Dryer | Closed |
 | [#5](https://github.com/Talya2003/omniwash-os/issues/5) | Steam Ironing & Origami Folding Kinematics | Closed |
-| [#6](https://github.com/Talya2003/omniwash-os/issues/6) | Master Orchestrator & v1.0.0 Release | In final review |
+| [#6](https://github.com/Talya2003/omniwash-os/issues/6) | Master Orchestrator & v1.0.0 Release | Closed |
+| [#7](https://github.com/Talya2003/omniwash-os/issues/7) | Hardware Config, Watchdog & SQLite Recovery | Open in final review |
 
 ## Kanban
 
@@ -26,7 +27,8 @@
 | OW-3 | #3 | Garment sorter and stain pre-treatment | Done |
 | OW-4 | #4 | Adaptive washing/rinse and precision dryer | Done |
 | OW-5 | #5 | Steam ironing and robotic folding | Done |
-| OW-6 | #6 | Master orchestrator, dashboard, tests, release | In final review |
+| OW-6 | #6 | Master orchestrator, dashboard, tests, release | Closed |
+| OW-7 | #7 | Hardware configuration, watchdog, and SQLite recovery | Open in final review |
 
 ## Issue Workflow
 
