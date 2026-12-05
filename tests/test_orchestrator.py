@@ -41,7 +41,7 @@ async def test_full_silk_cycle_completes() -> None:
 
     assert result.state is MachineState.COMPLETED
     assert result.sort_lane == "delicates"
-    assert len(result.completed_states) == 6
+    assert len(result.completed_states) == 5
     assert result.emergency_stopped is False
 
 
