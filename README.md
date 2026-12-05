@@ -23,8 +23,8 @@ OmniWash OS is a modular, hardware-abstracted automation platform for an all-in-
 ```text
 src/omniwash/
   hal/              # Typed sensor/actuator protocols and virtual devices
-  stages/           # Sorting and pre-wash process engines
-  core/             # State machine and telemetry (next steps)
+  stages/           # Sorting, pre-wash, and finishing process engines
+  core/             # State machine and telemetry (next step)
 tests/              # Unit and integration tests
 docs/               # Architecture and wiki documentation
 ```
@@ -35,33 +35,22 @@ docs/               # Architecture and wiki documentation
 - [x] Step 2: HAL sensors, actuators, and virtual simulation devices
 - [x] Step 3: garment sorting and smart stain pre-treatment
 - [ ] Step 4: adaptive wash/rinse and PID precision dryer
-- [ ] Step 5: steam ironing and folding kinematics
+- [x] Step 5: steam ironing and folding kinematics
 - [ ] Step 6: master state machine, live CLI dashboard, tests, and final docs
 
 ## Live Demo
 
-Run the complete Stage 2 and Stage 3 demonstration:
+Run the complete five-stage OmniWash demonstration:
 
 ```powershell
 python -m omniwash.demo
 ```
 
-The demo prints virtual weight, turbidity, humidity, optical, drum, and steam-valve readings. It then displays RFID/optical sorting, the selected lane, stain dosing, temperature, and three robotic jet targets, before returning actuators to a safe stopped state.
+The demo shows HAL sensor readings, sorting and pre-treatment, adaptive wash/rinse and dryer profiles, fabric-aware steam settings, and bounded four-pose folding kinematics. All virtual actuators return to safe stopped states at the end.
 
 ## HAL Simulation
 
 The HAL includes typed virtual sensors for weight, turbidity, humidity, and optical inspection, plus virtual drum, steam valve, and folding-arm actuators. Device methods are asynchronous and constrained to safe ranges.
-
-```python
-from omniwash.hal import VirtualDrumMotor, VirtualWeightSensor
-
-weight = VirtualWeightSensor(kilograms=4.25)
-drum = VirtualDrumMotor()
-
-reading = await weight.read()
-await drum.set_target(1200.0)
-status = await drum.read_status()
-```
 
 ## Getting Started
 
@@ -81,3 +70,4 @@ python -m omniwash.demo
 - [Architecture Overview](docs/01-architecture-overview.md)
 - [HAL & Hardware Specification](docs/02-hal-hardware-spec.md)
 - [Sorting & Pre-Wash](docs/03-sorting-and-prewash.md)
+- [Steam Ironing & Folding](docs/05-ironing-and-folding.md)
