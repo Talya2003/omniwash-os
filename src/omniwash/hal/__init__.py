@@ -16,6 +16,15 @@ from .protocols import (
     TurbiditySensor,
     WeightSensor,
 )
+from .virtual import (
+    VirtualDrumMotor,
+    VirtualFolderArm,
+    VirtualHumiditySensor,
+    VirtualOpticalCamera,
+    VirtualSteamValve,
+    VirtualTurbiditySensor,
+    VirtualWeightSensor,
+)
 
 __all__ = [
     "Actuator",
@@ -29,5 +38,12 @@ __all__ = [
     "SensorReading",
     "SteamValve",
     "TurbiditySensor",
+    "VirtualDrumMotor",
+    "VirtualFolderArm",
+    "VirtualHumiditySensor",
+    "VirtualOpticalCamera",
+    "VirtualSteamValve",
+    "VirtualTurbiditySensor",
+    "VirtualWeightSensor",
     "WeightSensor",
 ]
