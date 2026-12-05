@@ -37,16 +37,28 @@ docs/               # Architecture and wiki documentation
 - [x] Step 4: adaptive wash/rinse and PID precision dryer
 - [x] Step 5: steam ironing and folding kinematics
 - [x] Step 6: master orchestrator, live dashboard, integration tests, and v1.0.0 release
+- [ ] Step 7: hardware watchdog and persistence
 
-## Live Demo
+## Live Demo and Recovery
 
 ```powershell
 python -m omniwash.demo --scenario silk-oil
 python -m omniwash.demo --scenario heavy-denim
 python -m omniwash.demo --scenario emergency-stop
+python -m omniwash.demo --scenario silk-oil --resume
 ```
 
+The `--resume` mode uses SQLite recovery metadata to report the latest interrupted cycle before restarting the selected scenario.
+
 The dashboard executes the complete pipeline or an immediate emergency override. It displays HAL telemetry, machine state progression, sort lane, fabric/stain profile, and final orchestration state.
+
+## Hardware Safety and Persistence
+
+- `config/hardware.yaml` separates simulation and real-hardware GPIO/I2C profiles.
+- `SafetyWatchdog` monitors temperature, steam pressure, and door state.
+- Watchdog faults immediately invoke the orchestrator emergency-stop path.
+- `CycleStorage` saves SQLite cycle history in `data/omniwash.sqlite3`.
+- GitHub Actions runs pytest and Ruff on push and pull requests.
 
 ## Getting Started
 
@@ -69,3 +81,4 @@ python -m omniwash.demo --scenario silk-oil
 - [Sorting & Pre-Wash](docs/03-sorting-and-prewash.md)
 - [Steam Ironing & Folding](docs/05-ironing-and-folding.md)
 - [Master Orchestrator](docs/06-master-orchestrator.md)
+- [Hardware Watchdog & Persistence](docs/07-hardware-watchdog-persistence.md)

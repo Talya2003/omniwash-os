@@ -1,0 +1,27 @@
+active_profile: simulation
+
+simulation:
+  gpio:
+    door_sensor: 18
+    emergency_stop: 23
+  i2c:
+    temperature: "0x48"
+    humidity: "0x44"
+    turbidity: "0x41"
+  limits:
+    max_temperature_c: 220.0
+    max_steam_pressure_bar: 3.5
+    door_pin_requires_closed: true
+
+hardware:
+  gpio:
+    door_sensor: 18
+    emergency_stop: 23
+  i2c:
+    temperature: "0x48"
+    humidity: "0x44"
+    turbidity: "0x41"
+  limits:
+    max_temperature_c: 220.0
+    max_steam_pressure_bar: 3.5
+    door_pin_requires_closed: true
