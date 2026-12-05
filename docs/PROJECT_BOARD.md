@@ -10,13 +10,14 @@
 | [#4](https://github.com/Talya2003/omniwash-os/issues/4) | Adaptive Wash/Rinse & PID Heat-Pump Dryer | Closed |
 | [#5](https://github.com/Talya2003/omniwash-os/issues/5) | Steam Ironing & Origami Folding Kinematics | Closed |
 | [#6](https://github.com/Talya2003/omniwash-os/issues/6) | Master Orchestrator & v1.0.0 Release | Closed |
-| [#7](https://github.com/Talya2003/omniwash-os/issues/7) | Hardware Config, Watchdog & SQLite Recovery | Open in final review |
+| [#7](https://github.com/Talya2003/omniwash-os/issues/7) | Hardware Config, Watchdog & SQLite Recovery | Closed |
+| [#8](https://github.com/Talya2003/omniwash-os/issues/8) | FastAPI, WebSocket Dashboard & v2.0.0 Release | In final review |
 
 ## Kanban
 
 | Backlog | In Progress | Review | Done |
 |---|---|---|---|
-| — | — | [#6 Orchestrator and release](https://github.com/Talya2003/omniwash-os/issues/6) | Steps 1–5 |
+| — | — | [#8 Web Dashboard and release](https://github.com/Talya2003/omniwash-os/issues/8) | Steps 1–7 |
 
 ## Work Items
 
@@ -27,12 +28,13 @@
 | OW-3 | #3 | Garment sorter and stain pre-treatment | Done |
 | OW-4 | #4 | Adaptive washing/rinse and precision dryer | Done |
 | OW-5 | #5 | Steam ironing and robotic folding | Done |
-| OW-6 | #6 | Master orchestrator, dashboard, tests, release | Closed |
-| OW-7 | #7 | Hardware configuration, watchdog, and SQLite recovery | Open in final review |
+| OW-6 | #6 | Master orchestrator, dashboard, tests, release | Done |
+| OW-7 | #7 | Hardware configuration, watchdog, and SQLite recovery | Done |
+| OW-8 | #8 | FastAPI, WebSocket dashboard, and v2.0.0 release | In final review |
 
 ## Issue Workflow
 
 1. Open the issue at feature-branch start.
 2. Reference it in commits with `Refs #<number>` where useful.
 3. Merge `main` with `Closes #<number>` for automatic closure.
-4. Push `main`, create the v1.0.0 tag, and publish the GitHub release.
+4. Push `main`, create the v2.0.0 tag, and publish the GitHub release.

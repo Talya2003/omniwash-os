@@ -94,3 +94,28 @@ class CycleStorage:
             return None
         completed = tuple(part for part in str(row[4]).split(",") if part)
         return CycleRecord(row[0], row[1], row[2], row[3], completed, bool(row[5]))
+
+    def history(self, limit: int = 20) -> list[CycleRecord]:
+        """Return recent cycle records newest-first for dashboard rendering."""
+
+        with sqlite3.connect(self.database_path) as connection:
+            rows = connection.execute(
+                """
+                SELECT id, garment_rfid, state, lane, completed_states, emergency_stopped
+                FROM cycles
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        return [
+            CycleRecord(
+                row[0],
+                row[1],
+                row[2],
+                row[3],
+                tuple(part for part in str(row[4]).split(",") if part),
+                bool(row[5]),
+            )
+            for row in rows
+        ]

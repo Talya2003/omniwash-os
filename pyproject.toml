@@ -4,13 +4,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "omniwash-os"
-version = "1.0.0"
+version = "2.0.0"
 description = "A hardware-abstracted, asynchronous control system for an autonomous laundry machine"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "OmniWash OS Contributors" }]
-dependencies = ["PyYAML>=6.0"]
+dependencies = [
+  "PyYAML>=6.0",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.34",
+]
 
 [project.optional-dependencies]
 dev = [
@@ -18,6 +22,7 @@ dev = [
   "pytest-asyncio>=0.24",
   "ruff>=0.9",
   "mypy>=1.14",
+  "httpx>=0.28",
 ]
 
 [project.scripts]

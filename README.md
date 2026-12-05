@@ -1,6 +1,8 @@
 # OmniWash OS
 
-OmniWash OS is a modular, hardware-abstracted automation platform for an all-in-one autonomous laundry machine. It combines strict typed Python, async state machines, and HAL simulators to coordinate sorting, treatment, washing, drying, ironing, and folding.
+[![OmniWash CI](https://github.com/Talya2003/omniwash-os/actions/workflows/ci.yml/badge.svg)](https://github.com/Talya2003/omniwash-os/actions/workflows/ci.yml)
+
+OmniWash OS is a modular, hardware-abstracted automation platform for an all-in-one autonomous laundry machine. It combines strict typed Python, async state machines, FastAPI, WebSockets, and HAL simulators to coordinate sorting, treatment, washing, drying, ironing, and folding.
 
 ## System Vision
 
@@ -37,7 +39,8 @@ docs/               # Architecture and wiki documentation
 - [x] Step 4: adaptive wash/rinse and PID precision dryer
 - [x] Step 5: steam ironing and folding kinematics
 - [x] Step 6: master orchestrator, live dashboard, integration tests, and v1.0.0 release
-- [ ] Step 7: hardware watchdog and persistence
+- [x] Step 7: hardware watchdog and SQLite crash recovery
+- [x] Step 8: FastAPI, WebSocket control dashboard, and v2.0.0 release
 
 ## Live Demo and Recovery
 
@@ -82,3 +85,20 @@ python -m omniwash.demo --scenario silk-oil
 - [Steam Ironing & Folding](docs/05-ironing-and-folding.md)
 - [Master Orchestrator](docs/06-master-orchestrator.md)
 - [Hardware Watchdog & Persistence](docs/07-hardware-watchdog-persistence.md)
+- [Web Dashboard & API](docs/08-web-dashboard-and-api.md)
+
+## Web Dashboard
+
+```powershell
+python -m omniwash.web
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the live control dashboard.
+
+The web dashboard requires the following additional Python packages:
+
+```text
+fastapi
+uvicorn
+aiohttp
+```
