@@ -45,3 +45,18 @@ def test_websocket_streams_telemetry() -> None:
     assert "state" in payload
     assert "sensors" in payload
     assert "arm" in payload
+
+
+def test_lost_sock_scenario_and_digital_twin_payload() -> None:
+    scenario = client.post("/api/scenarios/lost-sock-keys")
+    status = client.get("/api/status")
+
+    assert scenario.status_code == 200
+    assert scenario.json()["lane"] == "vision-extraction-hold"
+    assert scenario.json()["emergency_stopped"] is True
+
+    payload = status.json()
+    assert "digital_twin" in payload
+    assert payload["vision"]["alert"] is True
+    assert payload["vision"]["foreign_object"] == "keys + coin"
+    assert payload["maintenance"]["lint_filter_percent"] == 18.0
