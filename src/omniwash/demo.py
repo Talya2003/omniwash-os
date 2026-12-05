@@ -3,7 +3,7 @@
 import argparse
 import asyncio
 
-from omniwash.core import CycleStorage, MachineState, MasterOrchestrator
+from omniwash.core import CycleStorage, MachineState, MasterOrchestrator, PredictiveMaintenance
 from omniwash.hal import (
     OpticalReading,
     VirtualHumiditySensor,
@@ -12,6 +12,7 @@ from omniwash.hal import (
     VirtualWeightSensor,
 )
 from omniwash.stages import ColorFamily, FabricType, GarmentInput, StainType
+from omniwash.stages.vision_guard import ObjectType, VisionGuard, VisionObject
 
 SCENARIOS: dict[str, tuple[GarmentInput, bool]] = {
     "silk-oil": (
@@ -52,6 +53,17 @@ SCENARIOS: dict[str, tuple[GarmentInput, bool]] = {
             optical_confidence=0.9,
         ),
         True,
+    ),
+    "lost-sock-keys": (
+        GarmentInput(
+            rfid_tag="RFID-LOST-01",
+            weight_kg=0.1,
+            fabric=FabricType.UNKNOWN,
+            color=ColorFamily.UNKNOWN,
+            delicate_probability=0.0,
+            optical_confidence=0.0,
+        ),
+        False,
     ),
 }
 
@@ -119,6 +131,43 @@ async def run_demo(scenario: str, resume: bool = False) -> None:
         print("  ! EMERGENCY_STOP activated")
         print("  [x] Drum stopped  [x] Steam closed  [x] Folding arm homed")
     else:
+        if scenario == "lost-sock-keys":
+            guard = VisionGuard()
+            foreign = guard.scan_pre_wash(
+                (
+                    VisionObject(ObjectType.KEYS, "key-001", 0.96),
+                    VisionObject(ObjectType.COIN, "coin-001", 0.91),
+                )
+            )
+            incoming = (
+                VisionObject(ObjectType.SOCK, "sock-blue-left", 0.98),
+                VisionObject(ObjectType.SOCK, "sock-blue-right", 0.98),
+            )
+            reconciliation = guard.reconcile_post_fold(
+                incoming,
+                (VisionObject(ObjectType.SOCK, "sock-blue-left", 0.97),),
+            )
+            maintenance = PredictiveMaintenance(
+                detergent_percent=12.0,
+                softener_percent=9.0,
+                lint_filter_percent=18.0,
+                drum_bearing_wear_percent=82.0,
+            )
+
+            print("\n[Vision Quality Guard]")
+            print(f"  Foreign object: {foreign.reason}")
+            print("  Action: extraction hold activated")
+            print(f"  Reconciliation: single sock alert — {reconciliation.single_socks[0]}")
+
+            print("[Predictive Maintenance]")
+            maintenance_status = maintenance.evaluate()
+            for alert in maintenance_status.alerts:
+                print(f"  {alert.severity.value.upper()} · {alert.component}: {alert.message}")
+
+            await MasterOrchestrator().emergency_stop()
+            print("\n[Safety Override] Cycle held; drum, steam, and arm are safe.")
+            banner("OmniWash Demo Complete")
+            return
         for state in states:
             print(f"  [{state.value}] running...")
         result = await orchestrator.run(garment)
@@ -147,7 +196,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run an OmniWash OS live scenario")
     parser.add_argument(
         "--scenario",
-        choices=("silk-oil", "heavy-denim", "emergency-stop"),
+        choices=("silk-oil", "heavy-denim", "emergency-stop", "lost-sock-keys"),
         default="silk-oil",
         help="Scenario to execute",
     )
