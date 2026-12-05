@@ -24,7 +24,7 @@ OmniWash OS is a modular, hardware-abstracted automation platform for an all-in-
 src/omniwash/
   hal/              # Typed sensor/actuator protocols and virtual devices
   stages/           # Sorting, pre-wash, and finishing process engines
-  core/             # State machine and telemetry (next step)
+  core/             # Master async orchestrator and state machine
 tests/              # Unit and integration tests
 docs/               # Architecture and wiki documentation
 ```
@@ -34,23 +34,19 @@ docs/               # Architecture and wiki documentation
 - [x] Step 1: repository, project skeleton, architecture, and build configuration
 - [x] Step 2: HAL sensors, actuators, and virtual simulation devices
 - [x] Step 3: garment sorting and smart stain pre-treatment
-- [ ] Step 4: adaptive wash/rinse and PID precision dryer
+- [x] Step 4: adaptive wash/rinse and PID precision dryer
 - [x] Step 5: steam ironing and folding kinematics
-- [ ] Step 6: master state machine, live CLI dashboard, tests, and final docs
+- [x] Step 6: master orchestrator, live dashboard, integration tests, and v1.0.0 release
 
 ## Live Demo
 
-Run the complete five-stage OmniWash demonstration:
-
 ```powershell
-python -m omniwash.demo
+python -m omniwash.demo --scenario silk-oil
+python -m omniwash.demo --scenario heavy-denim
+python -m omniwash.demo --scenario emergency-stop
 ```
 
-The demo shows HAL sensor readings, sorting and pre-treatment, adaptive wash/rinse and dryer profiles, fabric-aware steam settings, and bounded four-pose folding kinematics. All virtual actuators return to safe stopped states at the end.
-
-## HAL Simulation
-
-The HAL includes typed virtual sensors for weight, turbidity, humidity, and optical inspection, plus virtual drum, steam valve, and folding-arm actuators. Device methods are asynchronous and constrained to safe ranges.
+The dashboard executes the complete pipeline or an immediate emergency override. It displays HAL telemetry, machine state progression, sort lane, fabric/stain profile, and final orchestration state.
 
 ## Getting Started
 
@@ -61,7 +57,8 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 pytest
-python -m omniwash.demo
+ruff check src tests
+python -m omniwash.demo --scenario silk-oil
 ```
 
 ## Documentation
@@ -71,3 +68,4 @@ python -m omniwash.demo
 - [HAL & Hardware Specification](docs/02-hal-hardware-spec.md)
 - [Sorting & Pre-Wash](docs/03-sorting-and-prewash.md)
 - [Steam Ironing & Folding](docs/05-ironing-and-folding.md)
+- [Master Orchestrator](docs/06-master-orchestrator.md)
