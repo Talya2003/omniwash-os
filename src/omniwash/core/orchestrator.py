@@ -106,7 +106,9 @@ class MasterOrchestrator:
             ironing = finishing.plan_ironing(garment.fabric)
             await self.steam.set_target(ironing.roller_pressure_percent)
 
-            fold_type = FoldType.DELICATE if garment.delicate_probability >= 0.65 else FoldType.PANTS
+            fold_type = (
+                FoldType.DELICATE if garment.delicate_probability >= 0.65 else FoldType.PANTS
+            )
             folding = finishing.plan_folding(fold_type)
             for pose in folding.poses:
                 await self.arm.move_to(pose)
